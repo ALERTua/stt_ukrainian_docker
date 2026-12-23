@@ -1,7 +1,7 @@
 ARG PYTHON_VERSION=3.14
 ARG APP_DIR=/usr/src/app
-# do not forget to change it in the GitHub workflow
-ARG SOURCE_DIR_NAME=w2v-bert-uk-v3
+# do not forget to change it in the GitHub workflow and in the justfile
+ARG SOURCE_DIR_NAME=w2v-bert-uk-v6
 ARG DATA_DIR=/data
 ARG GRADIO_SERVER_PORT=7860
 ARG GRADIO_SERVER_NAME=0.0.0.0
@@ -55,9 +55,15 @@ ENV \
     GRADIO_SERVER_NAME=$GRADIO_SERVER_NAME \
     GRADIO_ANALYTICS_ENABLED=False
 
+# the app reads AAC, M4A, Opus and video files through ffmpeg
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y ffmpeg \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY $SOURCE_DIR_NAME/ .
 COPY --chmod=+x entrypoint.sh .
-COPY entrypoint.py .
+COPY entrypoint.py gpu_model.py requirements-gpu.txt requirements-cpu.lock requirements-gpu.lock ./
 
 EXPOSE $GRADIO_SERVER_PORT
 
