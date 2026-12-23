@@ -1,6 +1,10 @@
 from typing import TYPE_CHECKING
 
-from app import create_demo, concurrency_limit
+from gpu_model import use_gpu_if_present
+
+use_gpu_if_present()
+
+from app import create_demo, concurrency_limit  # noqa: E402 the app loads its model during the import
 
 if TYPE_CHECKING:
     import gradio as gr

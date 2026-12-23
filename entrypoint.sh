@@ -14,6 +14,18 @@ if [[ -n "${UV_OVERRIDE}" && ! -f "${UV_OVERRIDE}" ]]; then
 fi
 
 cd "$APP_DIR"
-uv pip install -r requirements.txt
-uv pip install spaces
+# the NVIDIA GPU of the container: a device of WSL2 or of Linux
+if [[ -e /dev/dxg || -e /dev/nvidiactl ]]; then
+  LOCK=requirements-gpu.lock
+  REQUIREMENTS=(-r requirements.txt -r requirements-gpu.txt)
+else
+  LOCK=requirements-cpu.lock
+  REQUIREMENTS=(-r requirements.txt)
+fi
+# the lock file has the versions that this image was tested with. An override needs a new resolution,
+# because another PyTorch also needs other versions of its own dependencies
+if [[ -z "${UV_OVERRIDE}" ]]; then
+  REQUIREMENTS=(-r "$LOCK")
+fi
+uv pip install "${REQUIREMENTS[@]}"
 exec uv run --no-config entrypoint.py

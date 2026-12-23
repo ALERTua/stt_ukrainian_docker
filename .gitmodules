@@ -1,6 +1,6 @@
 [submodule "script"]
 	path = script
 	url = https://github.com/ALERTua/script.git
-[submodule "w2v-bert-uk-v3"]
-	path = w2v-bert-uk-v3
-	url = https://huggingface.co/spaces/Yehor/w2v-bert-uk-v3
+[submodule "w2v-bert-uk-v6"]
+	path = w2v-bert-uk-v6
+	url = https://huggingface.co/spaces/Yehor/w2v-bert-uk-v6

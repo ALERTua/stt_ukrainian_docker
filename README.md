@@ -20,7 +20,11 @@ Docker image for a gradio app that produces text from Ukrainian speech.
 Used with https://github.com/ALERTua/stt-ukrainian-api to provide an OpenAI STT API endpoint to use it with Home Assistant.
 
 I'll try to base this image on the most modern and effective SST model.
-This image is currently based on: [Yehor/w2v-bert-uk-v2.1](https://huggingface.co/spaces/Yehor/w2v-bert-uk-v2.1)
+This image is currently based on the Space [Yehor/w2v-bert-uk-v6](https://huggingface.co/spaces/Yehor/w2v-bert-uk-v6).
+The Space runs the model [speech-uk/w2v-bert-v6](https://huggingface.co/speech-uk/w2v-bert-v6), which recognizes Ukrainian, Russian and English.
+
+If the container has an NVIDIA GPU, the full model runs on the GPU. Without a GPU, the smaller int8 model runs on the CPU.
+Both give the same accuracy. To give the GPU to the container, add `--gpus all` to `docker run`, or uncomment the `deploy` block of the compose file.
 
 
 ### Deployment
@@ -36,6 +40,8 @@ docker run -d \
   ghcr.io/alertua/stt_ukrainian_docker:latest
 ```
 
+Image tags: `latest` is the newest release, and `edge` is the newest commit of `main`.
+
 
 #### Gradio Web UI
 
@@ -45,13 +51,14 @@ You can access the Gradio Web UI at `http://{container_ip}:7860`
 ### /data volume structure
 After the first run the data directory will look like this:
 
-- `.cache` - contains models downloaded from HuggingFace Hub. ~2.4GB
-- `uv_cache` - cache for installing prerequisites ~7.2gb
-- `venv` - working environment ~7.4gb
+- `.cache` - contains models downloaded from HuggingFace Hub. ~1.2GB on the CPU, ~1.8GB on a GPU
+- `uv_cache` - cache for installing prerequisites
+- `venv` - working environment. A GPU adds ~5GB for PyTorch
 
 
 ### Resources usage
-- tag `latest` uses ~3 GiB of RAM
+- on the CPU: ~2.1 GiB of RAM
+- on a GPU: ~2.3 GiB of RAM and ~2 GB of GPU memory
 
 
 ### Things to do that I have no knowledge on (help appreciated)
@@ -89,10 +96,12 @@ does not support):
      ghcr.io/alertua/stt_ukrainian_docker:latest
    ```
 
-Every version pin in the file overrides the corresponding pin in
-`requirements.txt` during resolution — packages are installed once, with no
+Without an override, the container installs the exact versions from
+`requirements-cpu.lock` or `requirements-gpu.lock` of the image. With an
+override, uv resolves `requirements.txt` again, and every version pin in your
+file overrides the corresponding pin. Packages are installed once, with no
 reinstall churn on restarts. If the file is missing, the container logs a
-warning and starts with stock versions.
+warning and starts with the versions of the image.
 
 ### uv cache (`UV_CACHE_DIR`)
 
