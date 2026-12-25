@@ -21,7 +21,7 @@ Used with https://github.com/ALERTua/stt-ukrainian-api to provide an OpenAI STT 
 
 I'll try to base this image on the most modern and effective SST model.
 This image is currently based on the Space [Yehor/w2v-bert-uk-v6](https://huggingface.co/spaces/Yehor/w2v-bert-uk-v6).
-The Space runs the model [speech-uk/w2v-bert-v6](https://huggingface.co/speech-uk/w2v-bert-v6), which recognizes Ukrainian, Russian and English.
+The Space runs the model [speech-uk/w2v-bert-v6](https://huggingface.co/speech-uk/w2v-bert-v6), which recognizes Ukrainian.
 
 If the container has an NVIDIA GPU, the full model runs on the GPU. Without a GPU, the smaller int8 model runs on the CPU.
 Both give the same accuracy. To give the GPU to the container, add `--gpus all` to `docker run`, or uncomment the `deploy` block of the compose file.
