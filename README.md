@@ -3,6 +3,13 @@
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 [![Russian Warship Go Fuck Yourself](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/RussianWarship.svg)](https://stand-with-ukraine.pp.ua)
 
+# THIS PROJECT MOVED TO [HA-UKRAINIAN-STT](https://github.com/ALERTua/ha-ukrainian-stt)
+
+> [!WARNING]
+> THIS PROJECT IS ARCHIVED AND GETS NO MORE UPDATES. USE [HA-UKRAINIAN-STT](https://github.com/ALERTua/ha-ukrainian-stt) INSTEAD. READ THE [MIGRATION GUIDE](https://github.com/ALERTua/ha-ukrainian-stt/blob/main/docs/migrating-from-the-two-containers.md).
+>
+> The new server runs the same w2v-bert-v6 model. It replaces this container and the API container of stt-ukrainian-api with one container. It has its own web page (`WEB_UI=1`), an OpenAI API, and a Wyoming server for Home Assistant.
+
 
 ## Docker container for Ukrainian Speech to Text inference Gradio app
 
